@@ -1,17 +1,44 @@
-# car_parking_app
+# 🚗 Luxe Rental - Lüks Araç Kiralama Uygulaması
 
-A new Flutter project.
+Luxe Rental, kullanıcıların lüks ve elektrikli araçları listeleyebileceği, arama yapabileceği, kategorilere göre filtreleyebileceği ve favorilerine ekleyebileceği modern bir mobil uygulamadır. 
 
-## Getting Started
+Bu proje, bir **okul projesi** kapsamında geliştirilmiş olup, temiz kod prensipleri ve ölçeklenebilir mimari hedef alınarak inşa edilmiştir.
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## ✨ Özellikler
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Dinamik Listeleme:** Güncel lüks araçların (Tesla, Rolls-Royce vb.) detaylı listesi.
+- **Kategori Filtreleme:** Spor, SUV, Elektrikli ve Lüks kategorilerine göre anlık filtreleme.
+- **Akıllı Arama:** Araç marka ve modelleri arasında hızlı arama yapabilme.
+- **Favori Sistemi:** Beğenilen araçları favorilere ekleme ve gerçek zamanlı takip etme.
+- **Görsel İyileştirmeler:** Akıcı geçişler ve modern kart tasarımları.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## 🏗️ Mimari Yapı (Architecture)
+
+Uygulama, sürdürülebilir, test edilebilir ve gevşek bağlı (loosely coupled) bir yapı sunan **Clean Architecture** (Temiz Mimari) prensiplerine uygun olarak katmanlandırılmıştır:
+
+```text
+lib/
+│
+├── core/                  # Uygulama genelinde paylaşılan tema, araçlar ve sabitler
+│   └── theme/
+│
+└── features/              # Özellik bazlı dikey dilimleme (Vertical Slicing)
+    └── car_rental/
+        ├── data/          # Veri katmanı (Veri modelleri, veri kaynakları ve rep. implementasyonları)
+        │   ├── datasources/
+        │   ├── models/
+        │   └── repositories/
+        │
+        ├── domain/        # İş mantığı katmanı (Entities, Use Cases ve Repositories arayüzleri)
+        │   ├── entities/
+        │   ├── repositories/
+        │   └── usecases/
+        │
+        └── presentation/  # Arayüz katmanı (UI bileşenleri, sayfalar ve State yönetimi)
+            ├── cubit/
+            ├── pages/
+            └── widgets/
